@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Login — PulsePoint CIS</title>
+<link rel="stylesheet" href="styles.css" />
+<script defer src="app.js"></script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0b5ed7, #6f42c1, #0dcaf0);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  main {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 50px 30px 30px 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    width: 360px;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Hospital logo */
+  .logo {
+    width: 100px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+
+  header {
+    font-size: 2em;
+    margin-bottom: 25px;
+    color: white;  /* Login header is white */
+    font-weight: bold;
+  }
+
+  form label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+    color: #333;
+    text-align: left;
+  }
+
+  form input, form select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+    font-size: 1em;
+  }
+
+  form button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+  }
+
+  #toggle {
+    background: #ffc107;
+    color: #333;
+    margin-bottom: 10px;
+  }
+
+  #toggle:hover {
+    background: #e0a800;
+  }
+
+  form button[type="submit"] {
+    background: #0b5ed7;
+    color: white;
+  }
+
+  form button[type="submit"]:hover {
+    background: #094bb5;
+  }
+
+  #strength {
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: #0b5ed7;
+    box-shadow: 0 0 5px rgba(11,94,215,0.5);
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- Hospital logo -->
+  <img src="logo.avif" alt="Hospital Logo" class="logo">
+
+  <header>Login</header>
+
+  <form id="loginForm">
+    <label>Role:</label>
+    <select id="role">
+      <option value="Nurse">Nurse</option>
+      <option value="Admin">Admin</option>
+      <option value="Doctor">Doctor</option>
+      <option value="Receptionist">Receptionist</option>
+      <option value="Technician">Technician</option>
+      <option value="Security">Security</option>
+      <option value="Pharmacist">Pharmacist</option>
+    </select>
+
+    <label>Practitioner ID:</label>
+    <input type="text" required />
+
+    <label>Password:</label>
+    <input type="password" id="password" required />
+    <button type="button" id="toggle">Show Password</button>
+
+    <p id="strength"></p>
+
+    <button type="submit">Login</button>
+  </form>
+</main>
+</body>
+</html>

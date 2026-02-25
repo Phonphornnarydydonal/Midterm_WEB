@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Error</title>
+<link rel="stylesheet" href="styles.css" />
+<script>
+function resetSession(){
+  document.cookie = "active_role=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+  window.location.href = "login.html";
+}
+</script>
+</head>
+<body>
+<h1>Security Incident</h1>
+<p>Regulatory Compliance Warning</p>
+<button onclick="resetSession()">Reset Session</button>
+</body>
+</html>
